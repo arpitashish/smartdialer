@@ -1,0 +1,12 @@
+flowchart TD
+  C[Campaign] --> P[Pacing Engine\nrecommend N only]
+  P --> S[Safety Controller\ndeterministic hard limits]
+  S --> A[Call Allocator]
+  A --> PA[Provider Adapter]
+  PA --> MP[Mock Telecom Provider]
+  DB[(Authoritative DB / Repository)] --- A
+  DB --- E[Event Processor]
+  W[Workers] --> A
+  E --> R[Recovery / Reconciliation]
+  R --> DB
+  MP --> E
